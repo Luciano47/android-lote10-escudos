@@ -1,0 +1,60 @@
+import com.luciano.escudos10.Escudos;
+public class Testar100 {
+ static int ok=0,total=0;
+ static void c(boolean v){ total++; if(v) ok++; else System.out.println("FALHOU #"+total); }
+ public static void main(String[] a){
+  c(Escudos.dnsSeguro("1.1.1.1")); c(Escudos.dnsSeguro("8.8.8.8"));
+  c(Escudos.dnsSeguro("9.9.9.9")); c(Escudos.dnsSeguro(" 1.0.0.1 "));
+  c(Escudos.dnsSeguro("8.8.4.4")); c(!Escudos.dnsSeguro("1.2.3.4"));
+  c(!Escudos.dnsSeguro("")); c(!Escudos.dnsSeguro(null));
+  c(Escudos.dnsEstranho("6.6.6.6")); c(!Escudos.dnsEstranho("1.1.1.1"));
+  c(Escudos.vpnNecessaria(true,true)); c(!Escudos.vpnNecessaria(true,false));
+  c(!Escudos.vpnNecessaria(false,true)); c(!Escudos.vpnNecessaria(false,false));
+  c(Escudos.acessoSeguro(true,true,true)); c(!Escudos.acessoSeguro(true,true,false));
+  c(Escudos.acessoSeguro(false,true,false)); c(Escudos.acessoSeguro(true,false,false));
+  c(Escudos.acessoSeguro(false,false,false)); c(Escudos.acessoSeguro(true,true,true)==true);
+  c(Escudos.cameraSegura(true,true,true)); c(!Escudos.cameraSegura(false,true,true));
+  c(!Escudos.cameraSegura(true,false,true)); c(!Escudos.cameraSegura(true,true,false));
+  c(!Escudos.cameraSegura(false,false,false)); c(!Escudos.cameraSegura(false,false,true));
+  c(!Escudos.cameraSegura(false,true,false)); c(!Escudos.cameraSegura(true,false,false));
+  c(Escudos.cameraSegura(true,true,true)==true); c(!(!Escudos.cameraSegura(true,true,true)));
+  c(Escudos.usbSeguro(true,false)); c(Escudos.usbSeguro(false,true));
+  c(Escudos.usbSeguro(true,true)); c(!Escudos.usbSeguro(false,false));
+  c(Escudos.bloquearUsb(false,false)); c(!Escudos.bloquearUsb(true,false));
+  c(!Escudos.bloquearUsb(false,true)); c(!Escudos.bloquearUsb(true,true));
+  c(Escudos.bloquearUsb(false,false)==true); c(!Escudos.usbSeguro(false,false)==true);
+  c(Escudos.extensaoSegura(true,true,true)); c(!Escudos.extensaoSegura(false,true,true));
+  c(!Escudos.extensaoSegura(true,false,true)); c(!Escudos.extensaoSegura(true,true,false));
+  c(!Escudos.extensaoSegura(false,false,false)); c(!Escudos.extensaoSegura(false,false,true));
+  c(!Escudos.extensaoSegura(false,true,false)); c(!Escudos.extensaoSegura(true,false,false));
+  c(Escudos.extensaoSegura(true,true,true)==true); c(!(!Escudos.extensaoSegura(true,true,true)));
+  c(Escudos.linkSeguro(false,true,true)); c(!Escudos.linkSeguro(true,true,true));
+  c(!Escudos.linkSeguro(false,false,true)); c(!Escudos.linkSeguro(true,false,true));
+  c(Escudos.linkSeguro(true,true,false)); c(Escudos.linkSeguro(false,false,false));
+  c(Escudos.linkSeguro(true,false,false)); c(Escudos.linkSeguro(false,true,false));
+  c(Escudos.linkSeguro(false,true,true)==true); c(!(!Escudos.linkSeguro(false,true,true)));
+  c(Escudos.recuperacaoSegura(true,true)); c(!Escudos.recuperacaoSegura(false,true));
+  c(!Escudos.recuperacaoSegura(true,false)); c(!Escudos.recuperacaoSegura(false,false));
+  c(Escudos.recusarRecuperacao(false)); c(!Escudos.recusarRecuperacao(true));
+  c(Escudos.recuperacaoSegura(true,true)==true); c(!(!Escudos.recuperacaoSegura(true,true)));
+  c(Escudos.recusarRecuperacao(false)==true); c(!Escudos.recuperacaoSegura(false,true)==true);
+  c(Escudos.nivelAlerta(0).equals("baixo")); c(Escudos.nivelAlerta(-2).equals("baixo"));
+  c(Escudos.nivelAlerta(1).equals("medio")); c(Escudos.nivelAlerta(2).equals("alto"));
+  c(Escudos.nivelAlerta(3).equals("critico")); c(Escudos.nivelAlerta(9).equals("critico"));
+  c(Escudos.bloquearAgora(3)); c(!Escudos.bloquearAgora(2));
+  c(Escudos.bloquearAgora(10)); c(!Escudos.bloquearAgora(0));
+  c(Escudos.revisaoEmDia(0)); c(Escudos.revisaoEmDia(30));
+  c(!Escudos.revisaoEmDia(31)); c(!Escudos.revisaoEmDia(-1));
+  c(Escudos.revisaoEmDia(10)); c(Escudos.diasParaRevisar(0)==30);
+  c(Escudos.diasParaRevisar(10)==20); c(Escudos.diasParaRevisar(30)==0);
+  c(Escudos.diasParaRevisar(45)==0); c(Escudos.diasParaRevisar(-5)==30);
+  c(Escudos.programasNosLotes(10)==100); c(Escudos.programasNosLotes(9)==90);
+  c(Escudos.programasNosLotes(0)==0); c(Escudos.programasNosLotes(-1)==0);
+  c(Escudos.fechouCem(10)); c(!Escudos.fechouCem(9));
+  c(Escudos.fechouCem(11));
+  Escudos.Mosca m=new Escudos.Mosca("lote10");
+  c(m.integro("lote10")); c(!m.integro("mexido")); c(m.ovoArmadilha("invasor")&&m.anomalias()==1);
+  System.out.println(ok+"/"+total+(ok==total?" APROVADO":" REPROVADO"));
+  if(ok!=total) System.exit(1);
+ }
+}
